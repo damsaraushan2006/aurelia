@@ -23,7 +23,8 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
 #phone input{background:#ffffff14;border-radius:16px;padding:16px;width:100%;margin-bottom:12px}
 .no-bar::-webkit-scrollbar{display:none}
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
-.pad{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+.pad{padding-top:max(16px,env(safe-area-inset-top,0px))}
+@media(max-width:500px),(pointer:coarse){body{display:block;margin:0}#phone{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none!important}}
 </style>
 </head>
 <body>
@@ -101,14 +102,15 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
   <section class="screen" id="process"><div class="pad justify-center"><p class="text-center text-2xl tracking-[.4em] text-[#C9A96A] mb-6">AURELIA</p><div class="h-0.5 bg-white/10 mb-8"><div id="pline" class="h-full bg-[#C9A96A] w-0"></div></div><h2 class="text-2xl font-semibold mb-6">Securing your home…</h2><div id="steps" class="space-y-3"></div></div></section>
 
   <!-- 8. SUCCESS -->
-  <section class="screen" id="done"><div class="pad !pb-0"><div class="flex-1 overflow-y-auto pb-8 text-center">
-      <div class="relative mx-auto h-[360px] w-[202px] rounded-2xl overflow-hidden"><img data-img="tower" alt="Aurelia tower" class="absolute inset-0 w-full h-full" style="filter:brightness(.85) saturate(.75)"><img id="lit" data-img="tower" alt="" class="absolute inset-0 w-full h-full" style="filter:brightness(1.7) saturate(1.5) drop-shadow(0 0 6px #ffd27a)"></div>
+  <section class="screen" id="done"><div class="pad !p-0"><div class="flex-1 overflow-y-auto pb-8 text-center">
+      <div class="relative w-full overflow-hidden" style="aspect-ratio:1002/1750"><div class="relative" style="width:115%;margin-left:-9.3%;margin-top:-4%"><img data-img="tower" alt="Aurelia tower" class="block w-full" style="filter:brightness(.68) saturate(.75)"><canvas id="lit" width="720" height="1280" class="absolute inset-0 w-full h-full" style="filter:drop-shadow(0 0 3px #ffcf75)"></canvas></div></div>
+      <div class="px-5">
       <h2 class="text-3xl font-semibold my-4" id="yours"></h2>
       <div class="glass p-4 text-left text-sm space-y-2 mb-3" id="receipt"></div>
       <p class="text-sm text-[#C9A96A] mb-4">Sanduni Perera will call you tomorrow at 10.00 AM to confirm</p>
       <button class="gold" id="build">See it being built</button>
       <button class="mt-4 text-sm underline" id="reset">Back to Home</button>
-    </div></div></section>
+    </div></div></div></section>
 
   <!-- CONSTRUCTION PROGRESS -->
   <section class="screen" id="progress"><div class="pad">
@@ -245,9 +247,18 @@ function process(){const n=['Receiving deposit','Writing sale contract','Sealing
   [...$('#steps').children].forEach((el,i)=>{later(()=>el.style.opacity=1,i*1000);later(()=>el.lastChild.textContent='✓',i*1000+900)});later(success,4300)}
 
 /* ===== Success ===== */
+/* warm light only inside the window openings of one floor */
+const WIN=[[370,400],[424,462],[528,562],[598,642],[650,672],[736,768],[780,816]];
+function lightFloor(f){const im=new Image();im.onload=()=>{const c=$('#lit'),x=c.getContext('2d');if(!x)return;const k=720/1152,y=Math.round((1790-f/38*1650)*k),h=12;
+  x.clearRect(0,0,720,1280);x.drawImage(im,0,0,720,1280);const wide=x.getImageData(0,y-18,720,36).data;x.clearRect(0,0,720,1280);
+  const px=WIN.flatMap(w=>{const a=[];for(let q=Math.round(w[0]*k);q<w[1]*k;q++)a.push(q);return a});
+  let top=12,best=0;for(let t=2;t<=22;t++){let v=0;for(let r=t;r<t+h;r++)for(const q of px){const p=(r*720+q)*4;v+=wide[p]+wide[p+1]+wide[p+2]}if(v>best){best=v;top=t}}
+  const d=x.createImageData(720,h);
+  for(let r=0;r<h;r++)for(const q of px){const s=((top+r)*720+q)*4,p=(r*720+q)*4,l=(wide[s]+wide[s+1]+wide[s+2])/3,t=Math.max(0,Math.min(1,(l-80)/110)),soft=.55+.45*Math.sin(Math.PI*(r+.5)/h);
+    d.data[p]=255;d.data[p+1]=228+27*t;d.data[p+2]=150+60*t;d.data[p+3]=t*soft*255}
+  x.putImageData(d,0,y-18+top)};im.src=IMG.tower}
 function success(){$('#yours').textContent=`Floor ${floor} is yours!`;
-  const y=(1790-floor/38*1650)/20.48;$('#lit').style.clipPath=`inset(${y-1}% 26% ${99-y-1}% 29%)`;
-  $('#lit').style.filter='brightness(1.7) saturate(1.5)';
+  lightFloor(floor);
   const now=new Date(),next=new Date(now.getTime()+30*864e5),d=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   $('#receipt').innerHTML=[['Reference','AUR-'+now.getFullYear()+'-'+String(300+floor).padStart(4,'0')],['Reserved on',d(now)+', '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})],['Deposit paid',DEPOSIT],['Next payment',lkr(Math.round(priceNum(floor)*.1)-2000000)],['Due date',d(next)]].map(r=>`<div class="flex justify-between gap-3"><span class="text-white/60">${r[0]}</span><b class="text-right">${r[1]}</b></div>`).join('');go('done')}
 $('#build').onclick=()=>{go('progress');const o={v:0};gsap.to(o,{v:100,duration:4,onUpdate:()=>{$('#pct').textContent=Math.round(o.v)+'%';$('#bar').style.width=o.v+'%'}})};
