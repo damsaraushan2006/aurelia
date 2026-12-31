@@ -37,6 +37,99 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
 #npanel{position:absolute;top:0;left:0;right:0;z-index:41;padding:max(16px,env(safe-area-inset-top,0px)) 18px 18px;background:rgba(14,14,14,.96);border-bottom:1px solid rgba(201,169,106,.35);border-radius:0 0 28px 28px;box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translateY(-110%);visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility .45s}
 #nshade.open{opacity:1;visibility:visible}
 #npanel.open{transform:none;visibility:visible}
+/* ===== V8: tablet and desktop only. Nothing here applies under 768px ===== */
+#topnav,.donly,#csuite{display:none}
+@media screen and (min-width:768px) and (min-height:500px){
+ body{display:block;margin:0;background:#000}
+ #phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none!important}
+ #tabbar{display:none!important}
+ #topnav{display:block;position:absolute;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #C9A96A40}
+ #topnav>div:first-child{max-width:1200px;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+ #topnav nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
+ #topnav button{padding:.55rem .9rem;border-radius:99px;color:#bbb;white-space:nowrap}
+ #topnav button.on{background:#C9A96A;color:#000;font-weight:600}
+ #dmore{position:absolute;right:max(2rem,calc(50% - 568px));top:100%;background:#141414;border:1px solid #ffffff26;border-radius:18px;padding:.4rem;display:none;flex-direction:column;min-width:11rem}
+ #dmore.open{display:flex}
+ .screen:not(#splash):not(#login){top:var(--navh,4.5rem)}
+ .pad{width:100%;max-width:1200px;margin:0 auto;padding:1.75rem 2.5rem!important}
+ .pad .pb-24{padding-bottom:1rem}
+ #home header{display:none}
+ #proj{height:clamp(300px,48vh,440px)}
+ #proj img.bg{left:45%;width:55%;object-position:50% 28%}
+ #proj .shade{background:linear-gradient(90deg,#000 44%,#0000 72%)}
+ #proj>div:last-child{top:0;display:flex;flex-direction:column;justify-content:center;padding:3rem}
+ #proj h3{font-size:clamp(2.25rem,4.5vw,3.75rem);line-height:1.1;margin-bottom:.75rem;max-width:10ch}
+ #dsuites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+ #dsuites>*,#cards>*,#slist>*{margin:0!important}
+ #home .flex-1>h3{margin-top:1.5rem!important}
+ #upc{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+ #cards,#slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-content:start}
+ #cards .card,#slist .card,#dsuites .card{height:19rem}
+ #search{max-width:28rem}
+ #facilities .flex-1{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start}
+ #facilities .flex-1>*{margin:0!important}
+ #profile .pad,#meet .pad,#compare .pad{max-width:860px}
+ #process .pad{max-width:560px}
+ #detail .pad,#floor .pad,#apt .pad{max-width:760px}
+ #loginbg{width:50%}
+ #login::after{content:"";position:absolute;top:0;bottom:0;right:0;left:50%;background:radial-gradient(circle at 50% 40%,#1c1710,#000 75%);z-index:0}
+ #login>p{margin-top:3rem!important;margin-left:50%;z-index:1}
+ #csuite{display:block;max-width:20rem;margin-bottom:1rem}
+ #lcard{z-index:1;width:min(440px,44%);margin:auto 3% auto 53%;align-self:flex-start;border-radius:28px;border:1px solid #ffffff33}
+ #drawer{width:420px}
+ #npanel{left:auto;width:400px;top:var(--navh,4.5rem)}
+ #toast{left:50%;right:auto;width:420px;margin-left:-210px}
+ #sheet{left:calc(50% - 240px);right:auto;width:480px}
+ button,summary,.card{cursor:pointer}
+ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #C9A96A;outline-offset:2px}
+}
+@media screen and (min-width:768px) and (min-height:500px) and (hover:hover){
+ button{transition:filter .2s}
+ button:hover{filter:brightness(1.18)}
+ .card img{transition:transform .5s ease}
+ .card:hover img.bg{transform:scale(1.04)}
+}
+@media screen and (min-width:1024px) and (min-height:500px){
+ #dsuites,#cards,#slist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #facilities .flex-1{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;grid-auto-flow:column}
+ #detail .pad{max-width:1200px}
+ #detail .pad>.flex-1{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2rem;align-items:start}
+ #detail .pad>button{display:none}
+ #dright{position:sticky;top:0;display:flex;flex-direction:column}
+ .donly{display:block}
+ #calc{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;align-content:start;padding:1.5rem}
+ #calc>*{grid-column:1/-1}
+ #calc>label{grid-column:1}
+ #calc>label:nth-of-type(1){grid-row:3}
+ #calc>label:nth-of-type(2){grid-row:4}
+ #calc>div:not(#cout){grid-column:2;grid-row:3;align-self:start;margin-top:.75rem}
+ #cout{grid-column:2;grid-row:4/span 2}
+ #calc>p:last-child{grid-row:6}
+ #floor .pad{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto auto 1fr;column-gap:2.5rem}
+ #floor .pad>div:nth-child(1){grid-column:1/-1}
+ #floor .pad>div:nth-child(2){grid-column:1;grid-row:2/span 3;min-height:0}
+ #floor .pad>div:nth-child(3){grid-column:2;grid-row:2;margin-top:.75rem}
+ #floor .pad>button{grid-column:2;grid-row:3}
+ #apt .pad{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;column-gap:2rem}
+ #apt .pad>div:nth-child(1){grid-column:1/-1;margin:0}
+ #apt .pad>div:nth-child(2){margin:1rem 0 0;border-radius:24px}
+ #apt .pad>div:nth-child(3){align-self:center;padding:0}
+ #pay .pad{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:2.5rem;max-width:1000px}
+ #pay .pad>button{grid-column:1/-1;justify-self:start}
+ #pay .pad>h2{grid-column:1/-1}
+ #summary{grid-column:2;grid-row:3;align-self:start;max-height:100%;font-size:1rem;padding:1.75rem!important}
+ #pay .pad>div.mt-auto{grid-column:1;grid-row:3;margin:0;align-self:start}
+ #compare .pad{max-width:920px}
+ #cmp{gap:2rem}
+ #cmp>div{padding:2rem;font-size:1.05rem}
+ #cmp .diff{color:#C9A96A}
+ #done .pad>.flex-1{display:grid;grid-template-columns:480px minmax(0,1fr);gap:2.5rem;padding:1.5rem 2.5rem;align-items:center}
+ #dphoto{height:calc(100vh - var(--navh,4.5rem) - 3rem)!important;border-radius:24px}
+ #progress .pad{max-width:1200px}
+ #progress .pad>.flex-1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:1.5rem;align-content:start;padding:1.5rem 2rem}
+ #progress .pad>.flex-1>div:first-child{grid-row:1/span 2;align-self:start;position:sticky;top:0;border-radius:20px;overflow:hidden}
+ #progress .pad>.flex-1>h2{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -88,7 +181,7 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
         <h3 class="text-[#C9A96A] font-semibold pt-2">Help</h3><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">How reservation works</summary><p class="text-sm text-white/70 mt-2">Choose a suite and floor, then tap Reserve. You pay a LKR 2,000,000 booking fee. Nimal Perera calls you the next day to confirm. This is a demo, so no money is taken.</p></details><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">Payment plans</summary><p class="text-sm text-white/70 mt-2">The first payment can be 10% to 50%, and the booking fee is part of it. The rest is split monthly over 1 to 10 years. No bank interest is added in this demo.</p></details><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">Contact support</summary><p class="text-sm text-white/70 mt-2">Open Talk to a Specialist above to call, message or book a visit. The contact number shown is a placeholder for now.</p></details>
         <button class="gold !mt-6" data-go="login">Sign Out</button>
       </div></div></section>
-<section class="screen" id="detail"><div class="pad"><div class="flex justify-between"><button class="glass w-10 h-10" data-go="project" aria-label="Back">‹</button><button id="dheart" class="glass w-10 h-10 text-xl text-[#C9A96A]" aria-label="Save"></button></div><h2 id="dname" class="text-2xl font-semibold my-3"></h2><div class="flex-1 overflow-y-auto min-h-0"><div id="dgal" class="flex overflow-x-auto snap-x snap-mandatory"></div><div id="dots" class="flex justify-center gap-2 my-3"></div><div id="dprice"></div>
+<section class="screen" id="detail"><div class="pad"><div class="flex justify-between"><button class="glass w-10 h-10" data-go="project" aria-label="Back">‹</button><button id="dheart" class="glass w-10 h-10 text-xl text-[#C9A96A]" aria-label="Save"></button></div><h2 id="dname" class="text-2xl font-semibold my-3"></h2><div class="flex-1 overflow-y-auto min-h-0"><div id="dgal" class="flex overflow-x-auto snap-x snap-mandatory"></div><div id="dots" class="flex justify-center gap-2 my-3"></div><div id="dprice"></div><button id="walkbtn" class="gold shrink-0 mt-3" style="display:none">Walkthrough</button>
       <div id="calc" class="glass p-4 my-3 text-sm">
         <b>Installment calculator</b><p class="text-white/60 mb-3" id="cfloor"></p>
         <div class="flex justify-between gap-3"><span class="text-white/60">Total price</span><b id="ctotal"></b></div>
@@ -183,7 +276,13 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
   <nav id="tabbar" aria-label="Main"><i id="tabpill"></i></nav>
   <div id="nshade"></div>
   <aside id="npanel" role="dialog" aria-label="Notifications"><div class="flex justify-between items-center mb-3"><h3 class="font-semibold text-[#F5F0E1]">Notifications</h3><button id="nclose" aria-label="Close" class="w-8 h-8 rounded-full border border-[#C9A96A]/50 text-[#C9A96A]">✕</button></div><div class="space-y-2"><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">Price update</b><span class="text-[11px] text-white/40 whitespace-nowrap">2h ago</span></div><p class="text-xs text-white/70 mt-1">Sea Suite now from LKR 68.5 Million.</p></div><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">New suite photo</b><span class="text-[11px] text-white/40 whitespace-nowrap">Yesterday</span></div><p class="text-xs text-white/70 mt-1">See the new Aurelia Penthouse photos.</p></div><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">Viewing reminder</b><span class="text-[11px] text-white/40 whitespace-nowrap">2 days ago</span></div><p class="text-xs text-white/70 mt-1">Your sample viewing is tomorrow at 10.00 AM.</p></div></div></aside>
-  <div id="toast" class="glass absolute top-16 left-10 right-10 p-3 text-center text-sm z-50 opacity-0 pointer-events-none"></div>
+  <div id="wk" role="dialog" aria-modal="true" aria-label="Living room walkthrough" hidden>
+  <img id="wkimg" alt="Aurelia Penthouse living room" draggable="false">
+  <button id="wkclose" aria-label="Close">✕</button>
+  <p id="wkhint">Drag to look around</p>
+  <p id="wklabel">Living Room</p>
+</div>
+<div id="toast" class="glass absolute top-16 left-10 right-10 p-3 text-center text-sm z-50 opacity-0 pointer-events-none"></div>
 </div>
 
 <script>
@@ -284,7 +383,7 @@ function toggle(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];t
 function bind(box){box.querySelectorAll('.card').forEach(c=>c.onclick=e=>{const i=+c.dataset.i;e.target.closest('.heart')?toggle(i):openType(i)})}
 function cards(){const q=$('#search').value.toLowerCase();$('#cards').innerHTML=TYPES.map((t,i)=>(!beds||t.beds===beds)&&t.name.toLowerCase().includes(q)?card(t,i):'').join('')||'<p class="text-white/50">No apartments found</p>';bind($('#cards'))}
 function renderSaved(){$('#slist').innerHTML=saved.map(i=>card(TYPES[i],i)).join('')||'<p class="text-white/50">Tap ♡ on an apartment to save it.</p>';bind($('#slist'))}
-function openType(i){type=i;const t=TYPES[i];$('#dname').textContent=t.name;$('#dheart').textContent=saved.includes(i)?'♥':'♡';
+function openType(i){type=i;$('#walkbtn').style.display=i===2?'block':'none';const t=TYPES[i];$('#dname').textContent=t.name;$('#dheart').textContent=saved.includes(i)?'♥':'♡';
   $('#dgal').innerHTML=t.rooms.map(r=>`<div class="w-full shrink-0 snap-center aspect-[4/3]"><img class="w-full h-full object-cover rounded-2xl" src="${PH[r]}" alt="${r.split('_').pop()}"></div>`).join('');
   $('#dots').innerHTML=t.rooms.map((_,k)=>`<i class="w-2 h-2 rounded-full ${k?'bg-white/30':'bg-[#C9A96A]'}"></i>`).join('');$('#dgal').scrollLeft=0;
   $('#dprice').innerHTML=`<p class="text-[#C9A96A] text-xl font-semibold">From ${mil(priceNum(8,i))}</p>`;$('#dinfo').innerHTML=`<p class="mt-1">${t.beds} beds, ${t.baths} baths, ${t.size.toLocaleString('en-US')} sqft</p><p class="text-white/60 mt-1">${t.perks.join(', ')}</p><div class="glass p-4 mt-3 space-y-1"><p>Service charge: ${lkr(t.fee)} per month</p><p>Parking: ${t.park}</p><p>Facing: ${t.face}</p><p>Handover: ${t.hand}</p></div>`;go('detail')}
@@ -399,6 +498,82 @@ go('splash');gsap.from('#logo span',{opacity:0,y:25,stagger:.12,delay:.3});later
 if(matchMedia('(hover:hover) and (min-width:501px)').matches){
   const fit=()=>gsap.set('#phone',{scale:Math.min(1,(innerHeight-40)/844)});fit();addEventListener('resize',fit);
   addEventListener('mousemove',e=>gsap.to('#phone',{rotationY:(e.clientX/innerWidth-.5)*8,rotationX:(.5-e.clientY/innerHeight)*6,transformPerspective:1200,duration:.8}))}
+</script>
+<script>
+/* ===== V8: desktop and tablet behaviour. Phones are left as they were ===== */
+(()=>{const T=matchMedia('(min-width:768px) and (min-height:500px)'),D=matchMedia('(min-width:1024px) and (min-height:500px)');
+const nav=document.createElement('header');nav.id='topnav';
+nav.innerHTML=`<div><button id="dlogo" style="letter-spacing:.35em;color:#F5F0E1">AURELIA</button><nav aria-label="Main">${['Home','Suites','Compare','Saved','More'].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button id="dbell" aria-label="Notifications">${$('#bell').innerHTML}</button></nav></div><div id="dmore"><button data-m="facilities">Facilities</button><button data-m="profile">Profile</button></div>`;
+$('#phone').append(nav);
+const SEC={home:'Home',project:'Suites',detail:'Suites',floor:'Suites',apt:'Suites',pay:'Suites',meet:'Suites',process:'Suites',done:'Suites',compare:'Compare',saved:'Saved',facilities:'More',profile:'More',progress:'More'};
+function mark(id){nav.style.visibility=SEC[id]?'':'hidden';$$('#topnav [data-n]').forEach(b=>{const on=b.dataset.n===SEC[id];b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#dmore').classList.remove('open');
+  $$('#dmore button').forEach(b=>b.classList.toggle('on',b.dataset.m===id))}
+const baseGo=go;go=id=>{baseGo(id);mark(id);if(T.matches){if(id==='home')suites();if(id==='done')requestAnimationFrame(()=>focusFloor(floor))}};
+$('#dlogo').onclick=()=>go('home');$('#dbell').onclick=()=>notify(true);
+const act={Home:()=>go('home'),Suites:()=>go('project'),Saved:()=>go('saved'),Compare:()=>{openType(type);go('compare')},More:()=>$('#dmore').classList.toggle('open')};
+$$('#topnav [data-n]').forEach(b=>b.onclick=act[b.dataset.n]);$$('#dmore button').forEach(b=>b.onclick=()=>go(b.dataset.m));
+/* home: three suites side by side, two upcoming cards in a row */
+const box=document.createElement('div');box.id='dsuites';box.className='donly';$('#proj').after(box);
+const up=document.createElement('div');up.id='upc';up.className='space-y-3';
+const soon=$$('#home .select-none');soon[0].before(up);up.append(...soon);
+function suites(){if(!T.matches)return;box.innerHTML=TYPES.map(card).join('');bind(box)}
+const baseToggle=toggle;toggle=i=>{baseToggle(i);suites()};
+/* suite detail: two columns on desktop, original order restored below 1024px */
+const S=$('#dgal').parentElement,cmp=S.querySelector('[data-go="compare"]'),pick=$('#detail [data-go="floor"]');let L,R;
+function step(n){const g=$('#dgal');g.scrollTo({left:g.scrollLeft+n*g.clientWidth,behavior:'smooth'})}
+function arrange(){
+  if(D.matches&&!L){L=document.createElement('div');L.style.minWidth=0;R=document.createElement('div');R.id='dright';
+    const g=document.createElement('div');g.className='relative';g.append($('#dgal'));
+    [[-1,'left-3','‹','Previous photo'],[1,'right-3','›','Next photo']].forEach(([n,p,t,l])=>{const b=document.createElement('button');b.className=`glass absolute ${p} top-1/2 w-11 h-11`;b.textContent=t;b.setAttribute('aria-label',l);b.onclick=()=>step(n);g.append(b)});
+    const c=pick.cloneNode(true);c.id='dpick';c.textContent='Reserve: choose a floor';c.style.display='block';c.onclick=()=>go('floor');
+    L.append(g,$('#dots'),$('#calc'));R.append($('#dprice'),$('#walkbtn'),$('#dinfo'),cmp,c);S.append(L,R)}
+  else if(!D.matches&&L){S.append($('#dgal'),$('#dots'),$('#dprice'),$('#walkbtn'),$('#calc'),cmp,$('#dinfo'));L.remove();R.remove();L=R=null}}
+$('#dots').addEventListener('click',e=>{if(T.matches&&e.target.tagName==='I')step([...$('#dots').children].indexOf(e.target)-Math.round($('#dgal').scrollLeft/$('#dgal').clientWidth))});
+/* compare: pick the suite without leaving the page */
+const sel=document.createElement('select');sel.id='csuite';sel.setAttribute('aria-label','Suite');sel.innerHTML=TYPES.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');$('#cmpname').after(sel);
+sel.onchange=()=>{openType(+sel.value);go('compare')};
+new MutationObserver(()=>sel.value=type).observe($('#cmpname'),{childList:true});
+/* compare: colour the values that differ */
+function diffs(){const c=$$('#cmp>div');if(c.length<2)return;const a=[...c[0].children],b=[...c[1].children];a.forEach((el,i)=>{if(i>1&&el.tagName==='B'){const d=el.textContent!==b[i].textContent;el.classList.toggle('diff',d);b[i].classList.toggle('diff',d)}})}
+new MutationObserver(diffs).observe($('#cmp'),{childList:true});
+function fit(){$('#phone').style.setProperty('--navh',(nav.offsetHeight||72)+'px')}
+function layout(){fit();arrange();suites();const v=cur&&cur.id;if(v==='done')focusFloor(floor);if(v==='floor'){const w=$('#wheel');w.style.paddingTop=w.style.paddingBottom=Math.max(0,(w.clientHeight-44)/2)+'px';w.scrollTop=(floor-8)*44}}
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layout,150)});new ResizeObserver(fit).observe(nav);
+mark(cur&&cur.id);layout();})();
+</script>
+<style>
+#wk{position:absolute;inset:0;z-index:60;background:#000;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wk[hidden]{display:none}#wk:active{cursor:grabbing}
+#wkimg{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none}
+#wkclose{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:#000a;border:1px solid #ffffff40;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#wklabel,#wkhint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:99px;background:#000a;padding:8px 16px;font-size:14px;pointer-events:none}
+#wklabel{bottom:calc(20px + env(safe-area-inset-bottom,0px));color:#C9A96A}
+#wkhint{bottom:calc(72px + env(safe-area-inset-bottom,0px));transition:opacity 1s}
+</style>
+<script>
+/* ===== Walkthrough viewer (test): one wide photo, drag to look, pinch or scroll to zoom ===== */
+(()=>{const box=$('#wk'),img=$('#wkimg'),hint=$('#wkhint'),btn=$('#walkbtn');
+const IW=1600,IH=800,pts=new Map();let x=0,y=0,z=1,min=1,vx=0,vy=0,raf=0,timer=0,last=0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function draw(){z=clamp(z,min,min*2.5);x=clamp(x,box.clientWidth-IW*z,0);y=clamp(y,box.clientHeight-IH*z,0);img.style.transform=`translate3d(${x}px,${y}px,0) scale(${z})`}
+function zoom(f,cx,cy){const nz=clamp(z*f,min,min*2.5),k=nz/z;x=cx-(cx-x)*k;y=cy-(cy-y)*k;z=nz;draw()}
+const stop=()=>{cancelAnimationFrame(raf);vx=vy=0};
+function glide(){vx*=.94;vy*=.94;const px=x,py=y;x+=vx*16;y+=vy*16;draw();if(x===px)vx=0;if(y===py)vy=0;if(Math.abs(vx)+Math.abs(vy)>.02)raf=requestAnimationFrame(glide)}
+function size(){const W=box.clientWidth,H=box.clientHeight;min=Math.max(W/IW,H/IH)}
+function open(){box.hidden=false;img.style.width=IW+'px';img.style.height=IH+'px';if(!img.src)img.src='images/walkthrough_living.jpg';size();
+  z=min*1.15;x=(box.clientWidth-IW*z)/2;y=(box.clientHeight-IH*z)/2;stop();draw();
+  hint.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>hint.style.opacity=0,3500);$('#wkclose').focus()}
+function close(){box.hidden=true;stop();pts.clear();btn.focus()}
+btn.onclick=open;$('#wkclose').onclick=close;
+box.addEventListener('pointerdown',e=>{if(e.target.id==='wkclose')return;stop();box.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=performance.now()});
+box.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const before=[...pts.values()].map(q=>({...q}));p.x=e.clientX;p.y=e.clientY;const after=[...pts.values()],r=box.getBoundingClientRect();
+  if(after.length===1){const dx=p.x-before[0].x,dy=p.y-before[0].y,now=performance.now(),dt=Math.max(8,now-last);last=now;x+=dx;y+=dy;vx=clamp(dx/dt,-3,3);vy=clamp(dy/dt,-3,3);draw()}
+  else{const d=a=>Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),mx=a=>(a[0].x+a[1].x)/2,my=a=>(a[0].y+a[1].y)/2;vx=vy=0;x+=mx(after)-mx(before);y+=my(after)-my(before);zoom(d(after)/(d(before)||1),mx(after)-r.left,my(after)-r.top)}});
+const up=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size&&performance.now()-last<80)raf=requestAnimationFrame(glide);else if(!pts.size)stop()};
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+box.addEventListener('wheel',e=>{e.preventDefault();stop();const r=box.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+addEventListener('resize',()=>{if(!box.hidden){size();draw()}});})();
 </script>
 </body>
 </html>
