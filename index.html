@@ -505,7 +505,7 @@ if(matchMedia('(hover:hover) and (min-width:501px)').matches){
 const nav=document.createElement('header');nav.id='topnav';
 nav.innerHTML=`<div><button id="dlogo" style="letter-spacing:.35em;color:#F5F0E1">AURELIA</button><nav aria-label="Main">${['Home','Suites','Compare','Saved','More'].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button id="dbell" aria-label="Notifications">${$('#bell').innerHTML}</button></nav></div><div id="dmore"><button data-m="facilities">Facilities</button><button data-m="profile">Profile</button></div>`;
 $('#phone').append(nav);
-const SEC={home:'Home',project:'Suites',detail:'Suites',floor:'Suites',apt:'Suites',pay:'Suites',meet:'Suites',process:'Suites',done:'Suites',compare:'Compare',saved:'Saved',facilities:'More',profile:'More',progress:'More'};
+const SEC={home:'Home',project:'Suites',detail:'Suites',floor:'Suites',apt:'Suites',pay:'Suites',meet:'Suites',process:'Suites',done:'Suites',card:'Suites',failed:'Suites',pending:'Suites',compare:'Compare',saved:'Saved',facilities:'More',profile:'More',progress:'More'};
 function mark(id){nav.style.visibility=SEC[id]?'':'hidden';$$('#topnav [data-n]').forEach(b=>{const on=b.dataset.n===SEC[id];b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#dmore').classList.remove('open');
   $$('#dmore button').forEach(b=>b.classList.toggle('on',b.dataset.m===id))}
 const baseGo=go;go=id=>{baseGo(id);mark(id);if(T.matches){if(id==='home')suites();if(id==='done')requestAnimationFrame(()=>focusFloor(floor))}};
@@ -575,5 +575,57 @@ box.addEventListener('wheel',e=>{e.preventDefault();stop();const r=box.getBoundi
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 addEventListener('resize',()=>{if(!box.hidden){size();draw()}});})();
 </script>
+<script>
+/* ===== V4: payment failed / pending, empty search, field errors, loading skeletons ===== */
+(()=>{
+/* --- card form --- */
+const F=[['cname','Name on card','text','Your name',v=>v.trim()?'':'Enter your name'],
+ ['cphone','Phone number','tel','07X XXX XXXX',v=>/^(\+94|0)7\d{8}$/.test(v.replace(/[\s-]/g,''))?'':'Enter a mobile number like 07X XXX XXXX'],
+ ['cnum','Card number','text','16 digits',v=>/^\d{16}$/.test(v.replace(/\s/g,''))?'':'Card number needs all 16 digits'],
+ ['cexp','Expiry date','text','MM/YY',v=>{const m=v.trim().match(/^(0[1-9]|1[0-2])\/(\d\d)$/);if(!m)return 'Enter the date as MM/YY';return new Date(2000+ +m[2],+m[1],1)>new Date()?'':'This card has expired'}]];
+const amount=()=>lkr(FEE), ref=()=>'AUR-'+new Date().getFullYear()+'-'+String(300+floor).padStart(4,'0');
+const screen=(id,html)=>{const s=document.createElement('section');s.className='screen';s.id=id;s.innerHTML=html;$('#process').before(s)};
+screen('card',`<div class="pad"><button class="glass w-10 h-10 shrink-0" id="cback" aria-label="Back">‹</button><h2 class="text-2xl font-semibold mt-4">Card payment</h2><p class="text-sm text-white/60">Booking fee <b class="text-[#C9A96A]" id="camt"></b></p>
+ <div class="flex-1 min-h-0 overflow-y-auto mt-4">${F.map(([id,l,t,p])=>`<div class="mb-3"><label for="${id}" class="block text-xs text-white/60 mb-1">${l}</label><input id="${id}" type="${t}" placeholder="${p}" autocomplete="off" ${id==='cnum'||id==='cexp'?'inputmode="numeric"':''} aria-describedby="${id}e"><p class="ferr" id="${id}e" aria-live="polite"></p></div>`).join('')}
+ <p class="text-xs text-[#C9A96A]">Test: card ending 0000 fails, 1111 stays pending</p><p class="text-xs text-white/50 mt-1">Demo only. Do not enter a real card.</p></div><button class="gold shrink-0 mt-3" id="cpay">Pay booking fee</button></div>`);
+screen('failed',`<div class="pad justify-center text-center"><div class="mx-auto w-20 h-20 rounded-full border-2 border-[#ff6b6b] text-[#ff6b6b] text-4xl grid place-items-center">✕</div><h2 class="text-2xl font-semibold mt-5">Payment failed</h2><p class="text-white/70 mt-2">Your bank declined this card (demo). No money was taken.</p><div class="glass p-4 my-6 flex justify-between text-sm"><span class="text-white/60">Amount</span><b id="famt"></b></div><button class="gold" id="retry">Try again</button><button class="glass w-full py-4 mt-3" id="other">Use a different card</button></div>`);
+screen('pending',`<div class="pad justify-center text-center"><div class="mx-auto w-20 h-20 rounded-full border-2 border-[#C9A96A] text-[#C9A96A] text-4xl grid place-items-center">…</div><h2 class="text-2xl font-semibold mt-5">Payment pending</h2><p class="text-white/70 mt-2">Your payment is not confirmed yet.</p><div class="glass p-4 my-6 text-sm space-y-2"><div class="flex justify-between"><span class="text-white/60">Reference</span><b id="pref"></b></div><div class="flex justify-between"><span class="text-white/60">Amount</span><b id="pamt"></b></div></div><button class="gold" id="check">Check status</button></div>`);
+function check([id,,,,rule]){const i=$('#'+id),m=rule(i.value);i.classList.toggle('bad',!!m);i.setAttribute('aria-invalid',!!m);$('#'+id+'e').textContent=m;return !m}
+F.forEach(f=>{const i=$('#'+f[0]);i.addEventListener('input',()=>{if(f[0]==='cnum')i.value=i.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ');if(f[0]==='cexp')i.value=i.value.replace(/[^\d/]/g,'').replace(/^(\d\d)(\d)/,'$1/$2').slice(0,5);if(i.classList.contains('bad'))check(f)});i.addEventListener('blur',()=>{if(i.value)check(f)})});
+const cardBtn=$('.pm[data-m="Card Payment"]'),usual=cardBtn.onclick;let started=0,busy;
+const openCard=()=>{$('#camt').textContent=amount();$('#cpay').disabled=false;$('#cpay').textContent='Pay booking fee';go('card')};
+cardBtn.onclick=openCard;$('#cback').onclick=()=>{clearTimeout(busy);go('pay')};
+$('#cpay').onclick=()=>{const ok=F.map(check);if(ok.includes(false)){$('#'+F[ok.indexOf(false)][0]).focus();return}
+ const last=$('#cnum').value.replace(/\s/g,'').slice(-4);
+ if(last!=='0000'&&last!=='1111'){go('pay');$('#sheet p.glass').textContent='Demo card •••• '+last;usual();return}
+ $('#cpay').disabled=true;$('#cpay').textContent='Processing…';
+ busy=setTimeout(()=>{if(last==='0000'){$('#famt').textContent=amount();go('failed')}else{started=Date.now();$('#pref').textContent=ref();$('#pamt').textContent=amount();go('pending')}},1400)};
+$('#retry').onclick=openCard;
+$('#other').onclick=()=>{['cnum','cexp'].forEach(id=>{$('#'+id).value=''});openCard();$('#cnum').focus()};
+$('#check').onclick=()=>{if(Date.now()-started<5000)return toast('Still pending. Try again in a few seconds.');toast('Payment confirmed');success()};
+$('#reset').addEventListener('click',()=>F.forEach(([id])=>{$('#'+id).value='';$('#'+id).classList.remove('bad');$('#'+id+'e').textContent=''}));
+/* --- empty search --- */
+const list=$('#cards');
+new MutationObserver(()=>{const p=list.querySelector(':scope>p');if(!p)return;list.innerHTML=`<div class="nores text-center py-12" style="grid-column:1/-1"><svg viewBox="0 0 24 24" class="w-12 h-12 mx-auto" fill="none" stroke="#C9A96A" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6"/></svg><h3 class="font-semibold mt-4">No suites found</h3><p class="text-sm text-white/60 mt-1 mb-5">Try a different name or bed count.</p><button class="gold" style="max-width:14rem" id="clearf">Clear filters</button></div>`;
+ $('#clearf').onclick=()=>{$('#search').value='';$('#chips .chip').click()}}).observe(list,{childList:true});
+/* --- loading skeletons --- */
+const done=el=>[...el.querySelectorAll(':scope>img')].every(i=>i.complete);
+function mark(img){const el=img.parentElement;if(!el||img.closest('button')||!img.getAttribute('src'))return;if(!img.complete)el.classList.add('sk');else if(done(el))el.classList.remove('sk')}
+['load','error'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='IMG')mark(e.target)},true));
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='attributes'){if(m.target.tagName==='IMG')mark(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')mark(n);n.querySelectorAll('img').forEach(mark)})})).observe($('#phone'),{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+$$('#phone img').forEach(mark);
+})();
+</script>
+<style>
+.ferr{color:#ff8a8a;font-size:12px;margin-top:4px}.ferr:empty{display:none}
+#card input{margin:0;border:1px solid transparent}#phone #card input{margin-bottom:0}#card input.bad{border-color:#ff6b6b;outline-color:#ff6b6b}
+.sk{background-image:linear-gradient(100deg,#141414 30%,#2a2a2a 50%,#141414 70%)!important;background-size:220% 100%!important;animation:sk 1.3s linear infinite}
+.sk>img{background:transparent!important;color:transparent}
+.card.sk>div{visibility:hidden}
+.card.sk::after{content:"";position:absolute;left:20px;bottom:22px;width:55%;height:52px;background:repeating-linear-gradient(#ffffff14 0 12px,transparent 12px 20px);border-radius:6px}
+@keyframes sk{from{background-position:120% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+@media screen and (min-width:768px) and (min-height:500px){#card .pad,#failed .pad,#pending .pad{max-width:520px}}
+</style>
 </body>
 </html>
