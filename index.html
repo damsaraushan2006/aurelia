@@ -181,7 +181,7 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
         <h3 class="text-[#C9A96A] font-semibold pt-2">Help</h3><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">How reservation works</summary><p class="text-sm text-white/70 mt-2">Choose a suite and floor, then tap Reserve. You pay a LKR 2,000,000 booking fee. Nimal Perera calls you the next day to confirm. This is a demo, so no money is taken.</p></details><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">Payment plans</summary><p class="text-sm text-white/70 mt-2">The first payment can be 10% to 50%, and the booking fee is part of it. The rest is split monthly over 1 to 10 years. No bank interest is added in this demo.</p></details><details class="glass p-4"><summary class="cursor-pointer text-sm font-semibold">Contact support</summary><p class="text-sm text-white/70 mt-2">Open Talk to a Specialist above to call, message or book a visit. The contact number shown is a placeholder for now.</p></details>
         <button class="gold !mt-6" data-go="login">Sign Out</button>
       </div></div></section>
-<section class="screen" id="detail"><div class="pad"><div class="flex justify-between"><button class="glass w-10 h-10" data-go="project" aria-label="Back">‹</button><button id="dheart" class="glass w-10 h-10 text-xl text-[#C9A96A]" aria-label="Save"></button></div><h2 id="dname" class="text-2xl font-semibold my-3"></h2><div class="flex-1 overflow-y-auto min-h-0"><div id="dgal" class="flex overflow-x-auto snap-x snap-mandatory"></div><div id="dots" class="flex justify-center gap-2 my-3"></div><div id="dprice"></div><button id="walkbtn" class="gold shrink-0 mt-3" style="display:none">Walkthrough</button>
+<section class="screen" id="detail"><div class="pad"><div class="flex justify-between"><button class="glass w-10 h-10" data-go="project" aria-label="Back">‹</button><button id="dheart" class="glass w-10 h-10 text-xl text-[#C9A96A]" aria-label="Save"></button></div><h2 id="dname" class="text-2xl font-semibold my-3"></h2><div class="flex-1 overflow-y-auto min-h-0"><div id="dgal" class="flex overflow-x-auto snap-x snap-mandatory"></div><div id="dots" class="flex justify-center gap-2 my-3"></div><div id="dprice"></div>
       <div id="calc" class="glass p-4 my-3 text-sm">
         <b>Installment calculator</b><p class="text-white/60 mb-3" id="cfloor"></p>
         <div class="flex justify-between gap-3"><span class="text-white/60">Total price</span><b id="ctotal"></b></div>
@@ -276,13 +276,7 @@ body{font-family:Inter,'Noto Sans Sinhala',system-ui,sans-serif;background:radia
   <nav id="tabbar" aria-label="Main"><i id="tabpill"></i></nav>
   <div id="nshade"></div>
   <aside id="npanel" role="dialog" aria-label="Notifications"><div class="flex justify-between items-center mb-3"><h3 class="font-semibold text-[#F5F0E1]">Notifications</h3><button id="nclose" aria-label="Close" class="w-8 h-8 rounded-full border border-[#C9A96A]/50 text-[#C9A96A]">✕</button></div><div class="space-y-2"><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">Price update</b><span class="text-[11px] text-white/40 whitespace-nowrap">2h ago</span></div><p class="text-xs text-white/70 mt-1">Sea Suite now from LKR 68.5 Million.</p></div><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">New suite photo</b><span class="text-[11px] text-white/40 whitespace-nowrap">Yesterday</span></div><p class="text-xs text-white/70 mt-1">See the new Aurelia Penthouse photos.</p></div><div class="rounded-2xl bg-white/5 border border-white/10 p-3"><div class="flex justify-between gap-3"><b class="text-sm text-[#C9A96A]">Viewing reminder</b><span class="text-[11px] text-white/40 whitespace-nowrap">2 days ago</span></div><p class="text-xs text-white/70 mt-1">Your sample viewing is tomorrow at 10.00 AM.</p></div></div></aside>
-  <div id="wk" role="dialog" aria-modal="true" aria-label="Living room walkthrough" hidden>
-  <img id="wkimg" alt="Aurelia Penthouse living room" draggable="false">
-  <button id="wkclose" aria-label="Close">✕</button>
-  <p id="wkhint">Drag to look around</p>
-  <p id="wklabel">Living Room</p>
-</div>
-<div id="toast" class="glass absolute top-16 left-10 right-10 p-3 text-center text-sm z-50 opacity-0 pointer-events-none"></div>
+  <div id="toast" class="glass absolute top-16 left-10 right-10 p-3 text-center text-sm z-50 opacity-0 pointer-events-none"></div>
 </div>
 
 <script>
@@ -383,7 +377,7 @@ function toggle(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];t
 function bind(box){box.querySelectorAll('.card').forEach(c=>c.onclick=e=>{const i=+c.dataset.i;e.target.closest('.heart')?toggle(i):openType(i)})}
 function cards(){const q=$('#search').value.toLowerCase();$('#cards').innerHTML=TYPES.map((t,i)=>(!beds||t.beds===beds)&&t.name.toLowerCase().includes(q)?card(t,i):'').join('')||'<p class="text-white/50">No apartments found</p>';bind($('#cards'))}
 function renderSaved(){$('#slist').innerHTML=saved.map(i=>card(TYPES[i],i)).join('')||'<p class="text-white/50">Tap ♡ on an apartment to save it.</p>';bind($('#slist'))}
-function openType(i){type=i;$('#walkbtn').style.display=i===2?'block':'none';const t=TYPES[i];$('#dname').textContent=t.name;$('#dheart').textContent=saved.includes(i)?'♥':'♡';
+function openType(i){type=i;const t=TYPES[i];$('#dname').textContent=t.name;$('#dheart').textContent=saved.includes(i)?'♥':'♡';
   $('#dgal').innerHTML=t.rooms.map(r=>`<div class="w-full shrink-0 snap-center aspect-[4/3]"><img class="w-full h-full object-cover rounded-2xl" src="${PH[r]}" alt="${r.split('_').pop()}"></div>`).join('');
   $('#dots').innerHTML=t.rooms.map((_,k)=>`<i class="w-2 h-2 rounded-full ${k?'bg-white/30':'bg-[#C9A96A]'}"></i>`).join('');$('#dgal').scrollLeft=0;
   $('#dprice').innerHTML=`<p class="text-[#C9A96A] text-xl font-semibold">From ${mil(priceNum(8,i))}</p>`;$('#dinfo').innerHTML=`<p class="mt-1">${t.beds} beds, ${t.baths} baths, ${t.size.toLocaleString('en-US')} sqft</p><p class="text-white/60 mt-1">${t.perks.join(', ')}</p><div class="glass p-4 mt-3 space-y-1"><p>Service charge: ${lkr(t.fee)} per month</p><p>Parking: ${t.park}</p><p>Facing: ${t.face}</p><p>Handover: ${t.hand}</p></div>`;go('detail')}
@@ -526,8 +520,8 @@ function arrange(){
     const g=document.createElement('div');g.className='relative';g.append($('#dgal'));
     [[-1,'left-3','‹','Previous photo'],[1,'right-3','›','Next photo']].forEach(([n,p,t,l])=>{const b=document.createElement('button');b.className=`glass absolute ${p} top-1/2 w-11 h-11`;b.textContent=t;b.setAttribute('aria-label',l);b.onclick=()=>step(n);g.append(b)});
     const c=pick.cloneNode(true);c.id='dpick';c.textContent='Reserve: choose a floor';c.style.display='block';c.onclick=()=>go('floor');
-    L.append(g,$('#dots'),$('#calc'));R.append($('#dprice'),$('#walkbtn'),$('#dinfo'),cmp,c);S.append(L,R)}
-  else if(!D.matches&&L){S.append($('#dgal'),$('#dots'),$('#dprice'),$('#walkbtn'),$('#calc'),cmp,$('#dinfo'));L.remove();R.remove();L=R=null}}
+    L.append(g,$('#dots'),$('#calc'));R.append($('#dprice'),$('#dinfo'),cmp,c);S.append(L,R)}
+  else if(!D.matches&&L){S.append($('#dgal'),$('#dots'),$('#dprice'),$('#calc'),cmp,$('#dinfo'));L.remove();R.remove();L=R=null}}
 $('#dots').addEventListener('click',e=>{if(T.matches&&e.target.tagName==='I')step([...$('#dots').children].indexOf(e.target)-Math.round($('#dgal').scrollLeft/$('#dgal').clientWidth))});
 /* compare: pick the suite without leaving the page */
 const sel=document.createElement('select');sel.id='csuite';sel.setAttribute('aria-label','Suite');sel.innerHTML=TYPES.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');$('#cmpname').after(sel);
@@ -540,40 +534,6 @@ function fit(){$('#phone').style.setProperty('--navh',(nav.offsetHeight||72)+'px
 function layout(){fit();arrange();suites();const v=cur&&cur.id;if(v==='done')focusFloor(floor);if(v==='floor'){const w=$('#wheel');w.style.paddingTop=w.style.paddingBottom=Math.max(0,(w.clientHeight-44)/2)+'px';w.scrollTop=(floor-8)*44}}
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layout,150)});new ResizeObserver(fit).observe(nav);
 mark(cur&&cur.id);layout();})();
-</script>
-<style>
-#wk{position:absolute;inset:0;z-index:60;background:#000;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#wk[hidden]{display:none}#wk:active{cursor:grabbing}
-#wkimg{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none}
-#wkclose{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:#000a;border:1px solid #ffffff40;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#wklabel,#wkhint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:99px;background:#000a;padding:8px 16px;font-size:14px;pointer-events:none}
-#wklabel{bottom:calc(20px + env(safe-area-inset-bottom,0px));color:#C9A96A}
-#wkhint{bottom:calc(72px + env(safe-area-inset-bottom,0px));transition:opacity 1s}
-</style>
-<script>
-/* ===== Walkthrough viewer (test): one wide photo, drag to look, pinch or scroll to zoom ===== */
-(()=>{const box=$('#wk'),img=$('#wkimg'),hint=$('#wkhint'),btn=$('#walkbtn');
-const IW=1600,IH=800,pts=new Map();let x=0,y=0,z=1,min=1,vx=0,vy=0,raf=0,timer=0,last=0;
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-function draw(){z=clamp(z,min,min*2.5);x=clamp(x,box.clientWidth-IW*z,0);y=clamp(y,box.clientHeight-IH*z,0);img.style.transform=`translate3d(${x}px,${y}px,0) scale(${z})`}
-function zoom(f,cx,cy){const nz=clamp(z*f,min,min*2.5),k=nz/z;x=cx-(cx-x)*k;y=cy-(cy-y)*k;z=nz;draw()}
-const stop=()=>{cancelAnimationFrame(raf);vx=vy=0};
-function glide(){vx*=.94;vy*=.94;const px=x,py=y;x+=vx*16;y+=vy*16;draw();if(x===px)vx=0;if(y===py)vy=0;if(Math.abs(vx)+Math.abs(vy)>.02)raf=requestAnimationFrame(glide)}
-function size(){const W=box.clientWidth,H=box.clientHeight;min=Math.max(W/IW,H/IH)}
-function open(){box.hidden=false;img.style.width=IW+'px';img.style.height=IH+'px';if(!img.src)img.src='images/walkthrough_living.jpg';size();
-  z=min*1.15;x=(box.clientWidth-IW*z)/2;y=(box.clientHeight-IH*z)/2;stop();draw();
-  hint.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>hint.style.opacity=0,3500);$('#wkclose').focus()}
-function close(){box.hidden=true;stop();pts.clear();btn.focus()}
-btn.onclick=open;$('#wkclose').onclick=close;
-box.addEventListener('pointerdown',e=>{if(e.target.id==='wkclose')return;stop();box.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=performance.now()});
-box.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const before=[...pts.values()].map(q=>({...q}));p.x=e.clientX;p.y=e.clientY;const after=[...pts.values()],r=box.getBoundingClientRect();
-  if(after.length===1){const dx=p.x-before[0].x,dy=p.y-before[0].y,now=performance.now(),dt=Math.max(8,now-last);last=now;x+=dx;y+=dy;vx=clamp(dx/dt,-3,3);vy=clamp(dy/dt,-3,3);draw()}
-  else{const d=a=>Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),mx=a=>(a[0].x+a[1].x)/2,my=a=>(a[0].y+a[1].y)/2;vx=vy=0;x+=mx(after)-mx(before);y+=my(after)-my(before);zoom(d(after)/(d(before)||1),mx(after)-r.left,my(after)-r.top)}});
-const up=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size&&performance.now()-last<80)raf=requestAnimationFrame(glide);else if(!pts.size)stop()};
-box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-box.addEventListener('wheel',e=>{e.preventDefault();stop();const r=box.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
-addEventListener('resize',()=>{if(!box.hidden){size();draw()}});})();
 </script>
 <script>
 /* ===== V4: payment failed / pending, empty search, field errors, loading skeletons ===== */
